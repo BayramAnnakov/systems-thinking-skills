@@ -67,13 +67,21 @@ When your model violates a Pass 1 cap, the skill runs a **trim conversation** �
 
 ### [`/case-to-mini-game`](skills/case-to-mini-game/SKILL.md) — Build a short, playable experiment
 
-Give the agent a recurring decision, what the player knows at that moment and one outcome you care about. It builds a Russian-language `index.html` you can play offline. Finish one run, make a prediction, change one rule and replay from the same starting point. Compare what the player requested, what the system allowed and what remained at the same turn.
+Start with a choice someone on your team made last week. What did they know at the time? Who felt the consequences? Remove identifying details before sharing. The skill uses your language and builds a single `index.html` you can open offline.
 
-**Try this in Russian**
+**Without an installation.** Open [the instructions](skills/case-to-mini-game/SKILL.md), copy everything starting at the first heading into a new chat and append your anonymized situation. The Claude marketplace package contains the whole course collection. For just this skill, use the instructions directly or copy only its folder.
 
-> У двух команд одна очередь на проверку. В начале ждут по две задачи от каждой команды. За ход приходит по две задачи от каждой команды, проверить можно три. Я решаю, сколько мест отдать первой команде. Дай сыграть три недели, затем проверь правило «хотя бы одно место каждой команде». Сохрани тот же поток заявок. До повтора спроси мой прогноз и в конце покажи обе очереди.
+**Попробуйте со своей командой**
 
-If your game takes too long to finish, keep one choice per turn. Move events outside the player's control into fixed scenarios. Check the first turn by hand. In this example the total queue ends at five, regardless of allocation, if all three reviews happen. Who waits can still change.
+> У двух сервисов общая команда ревью. Каждый понедельник от каждого сервиса приходят две задачи. В начале у каждого сервиса уже ждут две задачи. Прибавляем новые до распределения мест. Я решаю, как разделить три места на неделю. Сначала берём самые старые задачи, свободное место отдаём соседям. Дай сыграть три недели. Затем проверим правило «каждому сервису хотя бы одно место». Перед повтором спроси, как изменится возраст очереди. Покажи, кто выиграл и кто дольше ждал.
+
+For a quick check, four jobs were waiting before Monday, four arrived and three finished. Five remain after week one, seven after week three. Try giving the first service all three slots, then try a two-to-one split. When does the guarantee actually change anything?
+
+**Перед показом.** Откройте файл на телефоне и ноутбуке. Покажите коллеге только первый экран. Если он не может выбрать без объяснения, попросите агента перенести условие к кнопке и убрать лишний текст. Проверьте один ход вручную. Во втором прогоне повторите те же заявки с новым правилом. Потом попробуйте свой новый план. Посмотрите, виден ли его результат сразу. Где впервые изменился порядок действий? Где впервые изменился результат? Это могут быть разные моменты.
+
+Если пришлось прокручивать или на экране осталась формула, укажите агенту ход и выбор, приложите снимок без личных данных. Например, «На втором ходу виден только верх кнопки. Сохрани расчёт. Перенеси подробности ниже. Проверь все ходы, прогноз и итог на экранах 390 × 844 и 1280 × 720. Повтори мои решения и сверь числа. Если нет браузера, дай один пример для ручной проверки».
+
+If the agent cannot create attachments, copy the full HTML into a UTF-8 file named `index.html`. A working demo can still rest on a bad assumption. Change one uncertain value and ask what you would measure at work.
 
 ### `/constraint-finder` — Find the binding constraint (Theory of Constraints) *(ships with W6)*
 

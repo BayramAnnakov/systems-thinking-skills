@@ -17,7 +17,7 @@
     {
       "name": "case-to-mini-game",
       "source": "./",
-      "description": "Build an offline mini-game from a work situation or stock-flow diagram. Make a decision, predict what changing one rule will do and compare two runs at the same point in time. Includes Russian instructions and a manual check for the first turn."
+      "description": "Turn a work decision into a short offline game. Show the situation, collect a prediction, replay the same requests with one rule changed and check the result on a phone or a shared screen. Includes Russian instructions for a live demo."
     },
     {
       "name": "leverage-finder",
