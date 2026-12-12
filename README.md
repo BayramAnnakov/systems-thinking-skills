@@ -65,6 +65,16 @@ When your model violates a Pass 1 cap, the skill runs a **trim conversation** �
 
 **Refuses:** to write the app itself (your agent does), invent missing parameters, deploy, stylize, or run the simulation.
 
+### [`/case-to-mini-game`](skills/case-to-mini-game/SKILL.md) — Build a short, playable experiment
+
+Give the agent a recurring decision, what the player knows at that moment and one outcome you care about. It builds a Russian-language `index.html` you can play offline. Finish one run, make a prediction, change one rule and replay from the same starting point. Compare what the player requested, what the system allowed and what remained at the same turn.
+
+**Try this in Russian**
+
+> У двух команд одна очередь на проверку. В начале ждут по две задачи от каждой команды. За ход приходит по две задачи от каждой команды, проверить можно три. Я решаю, сколько мест отдать первой команде. Дай сыграть три недели, затем проверь правило «хотя бы одно место каждой команде». Сохрани тот же поток заявок. До повтора спроси мой прогноз и в конце покажи обе очереди.
+
+If your game takes too long to finish, keep one choice per turn. Move events outside the player's control into fixed scenarios. Check the first turn by hand. In this example the total queue ends at five, regardless of allocation, if all three reviews happen. Who waits can still change.
+
 ### `/constraint-finder` — Find the binding constraint (Theory of Constraints) *(ships with W6)*
 
 **You bring a flow and a goal. The skill finds the ONE wall — and whether it's a resource or a rule.**
@@ -113,6 +123,7 @@ The skills follow the [agentskills.io](https://agentskills.io) open standard —
 /plugin marketplace add BayramAnnakov/systems-thinking-skills
 /plugin install ai-systems-coach@systems-thinking-skills
 /plugin install ai-stockflow-builder@systems-thinking-skills
+/plugin install case-to-mini-game@systems-thinking-skills
 /plugin install leverage-finder@systems-thinking-skills
 /plugin install constraint-finder@systems-thinking-skills
 /plugin install triz-dissolve@systems-thinking-skills
@@ -127,6 +138,7 @@ git clone https://github.com/BayramAnnakov/systems-thinking-skills.git ~/.agents
 mkdir -p ~/.agents/skills
 ln -s ~/.agents/systems-thinking-skills/skills/ai-systems-coach ~/.agents/skills/ai-systems-coach
 ln -s ~/.agents/systems-thinking-skills/skills/ai-stockflow-builder ~/.agents/skills/ai-stockflow-builder
+ln -s ~/.agents/systems-thinking-skills/skills/case-to-mini-game ~/.agents/skills/case-to-mini-game
 ln -s ~/.agents/systems-thinking-skills/skills/leverage-finder ~/.agents/skills/leverage-finder
 ln -s ~/.agents/systems-thinking-skills/skills/constraint-finder ~/.agents/skills/constraint-finder
 ln -s ~/.agents/systems-thinking-skills/skills/triz-dissolve ~/.agents/skills/triz-dissolve
@@ -142,6 +154,7 @@ git clone https://github.com/BayramAnnakov/systems-thinking-skills.git
 # Claude Code:
 cp -r systems-thinking-skills/skills/ai-systems-coach ~/.claude/skills/
 cp -r systems-thinking-skills/skills/ai-stockflow-builder ~/.claude/skills/
+cp -r systems-thinking-skills/skills/case-to-mini-game ~/.claude/skills/
 cp -r systems-thinking-skills/skills/leverage-finder ~/.claude/skills/
 cp -r systems-thinking-skills/skills/constraint-finder ~/.claude/skills/
 cp -r systems-thinking-skills/skills/triz-dissolve ~/.claude/skills/
@@ -149,6 +162,7 @@ cp -r systems-thinking-skills/skills/why-tree ~/.claude/skills/
 # Or Codex:
 cp -r systems-thinking-skills/skills/ai-systems-coach ~/.agents/skills/
 cp -r systems-thinking-skills/skills/ai-stockflow-builder ~/.agents/skills/
+cp -r systems-thinking-skills/skills/case-to-mini-game ~/.agents/skills/
 cp -r systems-thinking-skills/skills/leverage-finder ~/.agents/skills/
 cp -r systems-thinking-skills/skills/constraint-finder ~/.agents/skills/
 cp -r systems-thinking-skills/skills/triz-dissolve ~/.agents/skills/
@@ -157,13 +171,14 @@ cp -r systems-thinking-skills/skills/why-tree ~/.agents/skills/
 
 ### Option 4: Mega-prompt (no skills runtime — plain ChatGPT, Cursor, Claude.ai)
 
-If your runtime doesn't support skills, copy the `PROMPT.md` from each skill's directory. Paste the block between `===PROMPT START===` and `===PROMPT END===` into your tool, then paste your model.
+For `case-to-mini-game`, paste the instructions below the header in [SKILL.md](skills/case-to-mini-game/SKILL.md), then describe your decision. For the other skills, copy the `PROMPT.md` from each skill's directory. Paste the block between `===PROMPT START===` and `===PROMPT END===` into your tool, then paste your model.
 
 ## Usage
 
 ```
 /ai-systems-coach          # paste your hand-drawn diagram in structured form
 /ai-stockflow-builder      # paste your model, or say "interview me" for Phase 0
+/case-to-mini-game        # describe a recurring decision, play, predict and replay
 /leverage-finder           # paste your model + measurable goal; get 3 ranked leverage candidates
 /constraint-finder         # paste your flow + goal; find the binding constraint + the 5 focusing steps
 /triz-dissolve             # paste a trade-off ("improving X worsens Y"); dissolve the contradiction
